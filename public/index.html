@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>장성일 본부장님 20년 근속 롤링페이퍼</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, respectful long-service celebration — a card everyone signed, not a dashboard.
+   IDEA: a real envelope you break open, then the paper wall of taped notes inside.
+   PICTURE: a 3D warm-white envelope with a gold 20 seal on a navy field; the opened wall of pastel paper notes.
+   COLOUR and TYPE: navy field, warm-white envelope, gold seal; Jua titles, Gowun Dodum UI, Nanum Pen Script notes.
+   LAYOUT: full-screen envelope stage → cobalt header band → masonry note wall; composer in a dialog. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f3,#14161d);--ink:light-dark(#1d1f2a,#eceef5);--muted:light-dark(#5b6070,#a6abba);--line:light-dark(#e2e1dc,#2b2e39);--dot:light-dark(#dcdad3,#252834);--card:light-dark(#fff,#1d2029);--cobalt:#1d2b64;--cobalt2:#121c45;--sun:#f2c14e;--coral:#d94a3a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+[hidden]{display:none!important}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+
+/* Stage */
+.stage{min-height:100svh;background:radial-gradient(120% 80% at 50% 30%,#2c3d86 0%,var(--cobalt) 45%,var(--cobalt2) 100%);color:#fff;display:grid;place-items:center;text-align:center;padding:40px 16px;position:relative;overflow:hidden;transition:opacity .8s ease}
+.stage.leaving{opacity:0}
+.stage .bits{position:absolute;inset:0;pointer-events:none}
+.stage .bits i{position:absolute;width:10px;height:10px;border-radius:2px;opacity:.85;animation:drift 7s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateY(18px) rotate(160deg)}}
+.stage .to{font:20px "Jua";letter-spacing:.02em;opacity:.85;margin:0}
+.stage h1{font:clamp(36px,7vw,56px)/1.05 "Jua";margin:4px 0 clamp(28px,5vh,48px);text-wrap:balance}
+.envwrap{perspective:1100px;animation:float 3.2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.env{position:relative;width:min(400px,80vw);aspect-ratio:1.5/1;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;transform-style:preserve-3d;cursor:pointer;margin:auto;filter:drop-shadow(0 26px 30px rgba(8,16,70,.45));border-radius:10px}
+.env-back{position:absolute;inset:0;background:#d9d3c6;border-radius:10px}
+.letter{position:absolute;left:6%;right:6%;top:7%;bottom:6%;background:#fff;color:#1d1f2a;border-radius:6px;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:9%;transition:transform 1s cubic-bezier(.2,.85,.25,1)}
+.letter small{font:15px "Jua";color:#b07d12;letter-spacing:.08em}
+.letter strong{font:clamp(20px,4.2vw,30px)/1.15 "Jua";margin:4px 0 6px;text-align:center}
+.letter span{font-size:14px;color:#5b6070}
+.env-front{position:absolute;inset:0;z-index:2;background:#f6f3ec;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);border-radius:10px}
+.env-front::after{content:"";position:absolute;inset:0;background:#ece7dc;clip-path:polygon(0 100%,50% 60%,100% 100%)}
+.flap{position:absolute;left:0;right:0;top:0;height:64%;z-index:3;background:#e6e0d3;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s ease-in,z-index 0s .3s}
+.seal{position:absolute;left:50%;top:64%;translate:-50% -50%;z-index:4;width:72px;height:72px;border-radius:50%;background:var(--sun);color:#6b4300;display:grid;place-items:center;font:26px "Jua";box-shadow:inset 0 -4px 0 rgba(0,0,0,.12),0 4px 10px rgba(0,0,0,.2);transition:scale .35s cubic-bezier(.5,-.6,.6,1.6),opacity .3s}
+.env:hover .seal{scale:1.08}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env.open .seal{scale:0;opacity:0}
+.env.lift .letter{transform:translateY(-64%)}
+.stage.leaving .letter{transform:translateY(-64%) scale(1.12)}
+.openbtn{margin-top:clamp(28px,5vh,44px);background:#fff;color:var(--cobalt2);border:0;border-radius:999px;padding:13px 28px;min-height:48px;font:18px "Jua";box-shadow:0 8px 20px rgba(8,16,70,.35);transition:transform .2s}
+.openbtn:hover{transform:translateY(-2px)}
+.stage .cnt{margin:16px 0 0;opacity:.9}
+.stage .cnt b{font:20px "Jua";color:var(--sun)}
+
+/* Wall */
+.top{background:var(--cobalt);color:#fff}
+.top .in{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:20px 32px;align-items:flex-end;justify-content:space-between}
+.top .kicker{font:18px "Jua";margin:0;opacity:.85}
+.top h1{font:clamp(32px,5vw,50px)/1.05 "Jua";margin:6px 0 8px;text-wrap:balance}
+.top .sub{margin:0;opacity:.92}
+.top .sub b{font:22px "Jua";color:var(--sun)}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.btn{border:0;border-radius:999px;padding:12px 22px;min-height:46px;font:17px "Jua";transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.primary{background:var(--coral);color:#fff;box-shadow:0 6px 16px rgba(10,10,60,.3)}
+.ghost{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+.perm{max-width:1240px;margin:16px auto 0;font-size:14px;background:rgba(255,255,255,.12);padding:10px 14px;border-radius:10px}
+.wall{background-image:radial-gradient(var(--dot) 1.4px,transparent 1.5px);background-size:22px 22px;min-height:60vh}
+.status{max-width:1240px;margin:0 auto 18px;color:var(--muted)}
+.status:empty{display:none}
+.empty{max-width:520px;margin:40px auto;text-align:center;padding:36px 24px;border:2px dashed var(--line);border-radius:16px;background:var(--card)}
+.empty h2{font:26px "Jua";margin:0 0 6px}
+.empty p{margin:0 0 18px;color:var(--muted)}
+.board{columns:260px;column-gap:24px;max-width:1240px;margin:auto;padding-top:8px}
+
+/* Note */
+.note{break-inside:avoid;display:block;position:relative;margin:0 0 30px;background:var(--paper);color:#24252e;padding:34px 22px 18px;border-radius:3px;transform:rotate(var(--rot));box-shadow:0 1px 0 rgba(0,0,0,.05),0 12px 24px -14px rgba(20,24,70,.45);cursor:zoom-in;transition:transform .25s ease,box-shadow .25s}
+.note:hover,.note:focus-visible{transform:rotate(0deg) translateY(-4px) scale(1.02);box-shadow:0 18px 32px -14px rgba(20,24,70,.5);z-index:2}
+.note .tape{position:absolute;top:-11px;left:50%;width:86px;height:24px;translate:-50% 0;rotate:-3deg;background:rgba(255,255,255,.55);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.note .stk{position:absolute;right:10px;top:8px;width:42px;height:42px}
+.note:has(.stk) .msg{padding-right:38px}
+.note .msg{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 14px}
+.f-pen .msg{font:25px/1.32 "Nanum Pen Script",cursive}
+.f-neat .msg{font:16px/1.75 "Gowun Dodum",sans-serif}
+.note .from{text-align:right;margin:0;font:15px "Gowun Dodum";font-weight:700}
+.f-pen .from{font:23px "Nanum Pen Script",cursive}
+.note .ph{opacity:.45}
+.note .badge{position:absolute;left:12px;top:9px;font:13px "Jua";background:var(--cobalt);color:#fff;padding:1px 9px;border-radius:999px}
+.note.mine{box-shadow:0 0 0 2px var(--cobalt),0 12px 24px -14px rgba(20,24,70,.45)}
+.board.enter .note{animation:drop .65s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(var(--i)*70ms)}
+@keyframes drop{from{opacity:0;transform:translateY(-40px) rotate(calc(var(--rot)*-4)) scale(.85)}}
+.note.pop{animation:pop .8s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes pop{0%{transform:scale(.6) rotate(-8deg);opacity:0}60%{transform:scale(1.06) rotate(2deg)}}
+.note.flash{animation:flash 1.4s}
+@keyframes flash{30%{box-shadow:0 0 0 6px var(--sun),0 12px 24px -14px rgba(20,24,70,.45)}}
+
+/* Dialogs */
+dialog{border:0;padding:0;background:transparent;color:var(--ink);max-width:min(940px,94vw);width:100%;max-height:92svh}
+dialog::backdrop{background:rgba(12,18,60,.55);backdrop-filter:blur(3px)}
+.sheet{background:var(--card);border-radius:18px;padding:clamp(18px,3vw,30px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;max-height:92svh;overflow:auto}
+.sheet h2{font:26px "Jua";margin:0 0 14px}
+.field{margin:0 0 16px;border:0;padding:0}
+.field>label,.field legend{display:block;font-weight:700;margin-bottom:6px;font-size:15px;padding:0}
+.field input[type=text],.field textarea{width:100%;font-size:16px;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);resize:vertical}
+.field textarea{min-height:150px;line-height:1.6}
+.count{font-size:13px;color:var(--muted);text-align:right;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips .sw{display:grid;place-items:center;min-width:44px;height:44px;border-radius:12px;border:2px solid var(--line);padding:0 12px;font-size:15px;background:var(--bg)}
+.chips .col{border-radius:50%;width:44px;padding:0}
+.chips svg{width:30px;height:30px}
+.chips input:checked+.sw{border-color:var(--cobalt);box-shadow:0 0 0 3px color-mix(in srgb,var(--cobalt) 30%,transparent)}
+.chips input:focus-visible+.sw{outline:3px solid var(--sun);outline-offset:2px}
+.hint{font-size:14px;color:var(--muted);margin:4px 0 16px}
+.err{color:#e0362b;font-size:14px;margin:0 0 10px}
+.err:empty{display:none}
+.row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.plain{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.pv{background:var(--bg);border-radius:14px;padding:30px 22px;display:grid;align-content:center;background-image:radial-gradient(var(--dot) 1.4px,transparent 1.5px);background-size:22px 22px}
+.pv .lbl{font:15px "Jua";color:var(--muted);margin:0 0 18px;text-align:center}
+.pv .note{cursor:default;margin:0}
+.viewer{background:transparent;display:grid;gap:16px;justify-items:center}
+.viewer .note{width:min(560px,90vw);cursor:default;transform:none;padding:44px 32px 26px}
+.viewer .f-pen .msg{font-size:32px}
+.viewer .f-neat .msg{font-size:19px}
+.viewer .row{justify-content:center}
+.viewer .nav{background:rgba(255,255,255,.92);color:#1d1f2a}
+.toast{position:fixed;left:50%;bottom:28px;translate:-50% 20px;background:#1d1f2a;color:#fff;padding:12px 20px;border-radius:999px;opacity:0;transition:.3s;pointer-events:none;z-index:50;font:16px "Jua"}
+.toast.on{opacity:1;translate:-50% 0}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+@media(max-width:700px){.sheet{grid-template-columns:minmax(0,1fr)}.pv{order:-1;padding:24px 16px}.top .in{align-items:flex-start}}
+@media(max-width:560px){.board{columns:1}.acts{width:100%}.acts .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="s-trophy" viewBox="0 0 40 40"><path d="M12 6h16v9a8 8 0 0 1-16 0z" fill="#f2c14e" stroke="#c9961f" stroke-width="1.4"/><path d="M12 9H7a5 5 0 0 0 6 7M28 9h5a5 5 0 0 1-6 7" fill="none" stroke="#c9961f" stroke-width="2"/><rect x="18" y="22" width="4" height="7" fill="#c9961f"/><rect x="12" y="29" width="16" height="5" rx="1.5" fill="#1d2b64"/><text x="20" y="17" text-anchor="middle" font-size="8" font-family="Jua,sans-serif" fill="#7a5410">20</text></symbol>
+  <symbol id="s-heart" viewBox="0 0 40 40"><path d="M20 34S5 25 5 15a8 8 0 0 1 15-4 8 8 0 0 1 15 4c0 10-15 19-15 19z" fill="#ff5a4e"/><path d="M11 13a4 4 0 0 1 4-3" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="s-star" viewBox="0 0 40 40"><path d="M20 4l4.7 10 10.8 1.2-8 7.4 2.2 10.7L20 27.9l-9.7 5.4 2.2-10.7-8-7.4L15.3 14z" fill="#ffc21a" stroke="#e59a00" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="s-flower" viewBox="0 0 40 40"><path d="M20 22v14" stroke="#3b9a5c" stroke-width="2"/><path d="M20 30c-5 0-7-3-7-5 3 0 6 1 7 5zM20 32c5 0 7-3 7-5-3 0-6 1-7 5z" fill="#4cb874"/><g fill="#ff8fb1"><circle cx="20" cy="9" r="5"/><circle cx="27" cy="14" r="5"/><circle cx="24" cy="21" r="5"/><circle cx="16" cy="21" r="5"/><circle cx="13" cy="14" r="5"/></g><circle cx="20" cy="15" r="4" fill="#f2c14e"/></symbol>
+  <symbol id="s-gift" viewBox="0 0 40 40"><rect x="6" y="16" width="28" height="19" rx="2" fill="#2fbf8f"/><rect x="4" y="11" width="32" height="7" rx="2" fill="#3fd6a2"/><rect x="18" y="11" width="4" height="24" fill="#ffd23f"/><path d="M20 11c-4-6-10-5-8-1s8 1 8 1zm0 0c4-6 10-5 8-1s-8 1-8 1z" fill="#ffd23f"/></symbol>
+  <symbol id="s-medal" viewBox="0 0 40 40"><path d="M12 3h6l4 12h-6zM28 3h-6l-4 12h6z" fill="#d94a3a"/><circle cx="20" cy="25" r="11" fill="#f2c14e" stroke="#c9961f" stroke-width="1.6"/><circle cx="20" cy="25" r="7.5" fill="none" stroke="#c9961f" stroke-width="1"/><text x="20" y="28.5" text-anchor="middle" font-size="10" font-family="Jua,sans-serif" fill="#7a5410">20</text></symbol>
+</svg>
+
+<section class="stage" id="stage">
+  <div class="bits" aria-hidden="true">
+    <i style="left:8%;top:14%;background:#ffd23f"></i><i style="left:22%;top:72%;background:#ff8fb1;animation-delay:-2s"></i>
+    <i style="left:84%;top:18%;background:#7fd6ff;animation-delay:-4s"></i><i style="left:70%;top:80%;background:#ffd23f;animation-delay:-1s"></i>
+    <i style="left:92%;top:52%;background:#ff5a4e;animation-delay:-3s"></i><i style="left:5%;top:46%;background:#9be3b8;animation-delay:-5s"></i>
+    <i style="left:40%;top:8%;background:#fff;animation-delay:-2.5s"></i><i style="left:56%;top:90%;background:#7fd6ff;animation-delay:-6s"></i>
+  </div>
+  <div>
+    <p class="to">To.</p>
+    <h1>장성일 본부장님</h1>
+    <div class="envwrap">
+      <div class="env" id="env" role="button" tabindex="0" aria-label="봉투 열기">
+        <div class="env-back"></div>
+        <div class="letter"><small>20 Years</small><strong>20년 근속<br>축하드립니다!</strong><span>CX 라이브 1팀 일동</span></div>
+        <div class="env-front"></div>
+        <div class="flap"></div>
+        <div class="seal" aria-hidden="true">20</div>
+      </div>
+    </div>
+    <button class="openbtn" id="openBtn">봉투 열어보기</button>
+    <p class="cnt" id="stageCnt">마음을 모으는 중…</p>
+  </div>
+</section>
+
+<div id="wall" hidden>
+  <header class="top band">
+    <div class="in">
+      <div>
+        <p class="kicker">To. 장성일 본부장님</p>
+        <h1>20년 근속 축하드립니다!</h1>
+        <p class="sub">CX 라이브 1팀 일동 · <b id="count">0</b>명이 마음을 남겼어요</p>
+      </div>
+      <div class="acts">
+        <button class="btn primary" id="writeBtn">메시지 쓰기</button>
+        <button class="btn ghost" id="replayBtn">봉투 다시 열기</button>
+      </div>
+    </div>
+    <p class="perm" id="perm" hidden></p>
+  </header>
+  <main class="wall band">
+    <p class="status" id="status" role="status"></p>
+    <div class="empty" id="empty" hidden>
+      <h2>아직 비어 있어요</h2>
+      <p>첫 번째로 본부장님께 마음을 남겨주세요.</p>
+      <button class="btn primary" id="emptyWrite">첫 메시지 쓰기</button>
+    </div>
+    <div class="board" id="board"></div>
+  </main>
+</div>
+
+<dialog id="composer" aria-labelledby="cTitle">
+  <form class="sheet" id="cForm" method="dialog">
+    <div>
+      <h2 id="cTitle">메시지 쓰기</h2>
+      <div class="field"><label for="fFrom">보내는 사람</label><input type="text" id="fFrom" maxlength="30" placeholder="예: CX 라이브 1팀 김하늘" autocomplete="off"></div>
+      <div class="field"><label for="fText">메시지</label><textarea id="fText" maxlength="600" placeholder="본부장님께 전하고 싶은 말을 적어주세요"></textarea><div class="count"><span id="fCount">0</span> / 600</div></div>
+      <fieldset class="field"><legend>종이 색</legend><div class="chips" id="cColors"></div></fieldset>
+      <fieldset class="field"><legend>스티커</legend><div class="chips" id="cStickers"></div></fieldset>
+      <fieldset class="field"><legend>글씨체</legend><div class="chips" id="cFonts"></div></fieldset>
+      <p class="hint">남긴 메시지는 이 링크를 여는 모든 사람에게 보여요. 같은 기기·브라우저에서 언제든 고치거나 지울 수 있어요.</p>
+      <p class="err" id="cErr" role="alert"></p>
+      <div class="row"><button type="button" class="btn plain" id="cCancel">취소</button><button type="submit" class="btn primary" id="cSave">붙이기</button></div>
+    </div>
+    <div class="pv"><p class="lbl">미리보기</p><div id="preview"></div></div>
+  </form>
+</dialog>
+
+<dialog id="viewer" aria-label="메시지 크게 보기">
+  <div class="viewer">
+    <div id="vNote"></div>
+    <div class="row">
+      <button class="btn nav" id="vPrev" aria-label="이전 메시지">←</button>
+      <button class="btn nav" id="vEdit" hidden>고치기</button>
+      <button class="btn nav" id="vDel" hidden>삭제</button>
+      <button class="btn nav" id="vClose">닫기</button>
+      <button class="btn nav" id="vNext" aria-label="다음 메시지">→</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+{
+const COLORS={butter:'#ffe58a',peach:'#ffc9b5',pink:'#ffc4dd',mint:'#bdeed6',sky:'#bfe0ff',lilac:'#dcd0ff'};
+const COLOR_NAMES={butter:'노랑',peach:'살구',pink:'분홍',mint:'민트',sky:'하늘',lilac:'라벤더'};
+const STICKERS=['none','trophy','heart','star','flower','gift','medal'];
+const FONTS={pen:'손글씨',neat:'또박또박'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DKEY='rp-js20-draft';
+let db=null,uid=null,canWrite=null,isOwner=false,notes=[],ready=false,seen=new Set(),first=true,viewIdx=-1,delArm=false;
+let draft={from:'',text:'',color:'butter',sticker:'trophy',font:'pen'};
+try{const d=JSON.parse(localStorage.getItem(DKEY)||'null');if(d)draft={...draft,...d}}catch{}
+
+const hash=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
+function noteHTML(n,i=0,pv=false){
+  const col=COLORS[n.color]?n.color:'butter',st=STICKERS.includes(n.sticker)?n.sticker:'none',f=FONTS[n.font]?n.font:'pen';
+  const rot=pv?0:((hash(n.id)%7)-3)*0.9,mine=!pv&&uid&&n.id===uid;
+  return `<article class="note f-${f}${mine?' mine':''}" style="--paper:${COLORS[col]};--rot:${rot}deg;--i:${Math.min(i,18)}" data-id="${esc(n.id)}" ${pv?'':'tabindex="0"'}>
+    <span class="tape"></span>${st!=='none'?`<svg class="stk" aria-hidden="true"><use href="#s-${st}"/></svg>`:''}
+    ${mine?'<span class="badge">내 메시지</span>':''}
+    <p class="msg">${esc(n.text)||'<span class="ph">본부장님께 전하고 싶은 말을 적어주세요</span>'}</p>
+    <p class="from">From. ${esc(n.from)||'<span class="ph">이름</span>'}</p></article>`;
+}
+const setStatus=t=>{$('#status').textContent=t};
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2200)}
+
+function render(){
+  const b=$('#board'),n=notes.length;
+  $('#count').textContent=n;
+  $('#stageCnt').innerHTML=ready?(n?`<b>${n}</b>명의 팀원이 마음을 담았어요`:'첫 메시지를 기다리고 있어요'):'마음을 모으는 중…';
+  $('#empty').hidden=!ready||n>0;
+  b.innerHTML=notes.map((x,i)=>noteHTML(x,i)).join('');
+  for(const x of notes){if(!seen.has(x.id)){if(!first)b.querySelector(`[data-id="${CSS.escape(x.id)}"]`)?.classList.add('pop');seen.add(x.id)}}
+  if(ready)first=false;
+  updateWrite();
+}
+function updateWrite(){
+  const mine=notes.find(x=>x.id===uid),label=mine?'내 메시지 고치기':'메시지 쓰기';
+  const off=!db;
+  for(const id of ['#writeBtn','#emptyWrite']){$(id).disabled=off}
+  $('#writeBtn').textContent=label;
+  const p=$('#perm');
+  p.textContent=isOwner?'관리자 모드: 모든 메시지를 지울 수 있어요.':'';
+  p.hidden=!isOwner;
+}
+
+/* Envelope */
+const env=$('#env'),stage=$('#stage');
+let opening=false;
+function openEnv(){
+  if(opening)return;opening=true;
+  if(reduce){reveal();return}
+  env.classList.add('open');
+  setTimeout(()=>env.classList.add('lift'),520);
+  setTimeout(()=>{burst();stage.classList.add('leaving')},1450);
+  setTimeout(reveal,2200);
+}
+function reveal(){
+  stage.hidden=true;$('#wall').hidden=false;scrollTo(0,0);
+  const b=$('#board');b.classList.add('enter');setTimeout(()=>b.classList.remove('enter'),2600);
+  if(reduce)burst();
+  opening=false;
+}
+function replay(){
+  $('#wall').hidden=true;stage.hidden=false;stage.classList.remove('leaving');env.classList.remove('open','lift');scrollTo(0,0);env.focus();
+}
+env.addEventListener('click',openEnv);
+env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnv()}});
+$('#openBtn').addEventListener('click',openEnv);
+$('#replayBtn').addEventListener('click',replay);
+stage.addEventListener('pointermove',e=>{if(reduce||opening)return;const r=env.getBoundingClientRect();const dx=(e.clientX-(r.left+r.width/2))/r.width,dy=(e.clientY-(r.top+r.height/2))/r.height;env.style.setProperty('--ry',(Math.max(-1,Math.min(1,dx))*16)+'deg');env.style.setProperty('--rx',(Math.max(-1,Math.min(1,dy))*-12)+'deg')});
+stage.addEventListener('pointerleave',()=>{env.style.setProperty('--ry','0deg');env.style.setProperty('--rx','0deg')});
+
+/* Confetti */
+const cv=$('#fx'),cx=cv.getContext('2d');let parts=[],raf=0;
+function burst(){
+  const dpr=devicePixelRatio||1,W=cv.width=innerWidth*dpr,H=cv.height=innerHeight*dpr;
+  const cols=['#f2c14e','#ffe08a','#ffffff','#d94a3a','#9fc3ff','#ffc4dd','#c9a227'];
+  const N=reduce?0:200;
+  for(let i=0;i<N;i++){const a=Math.random()*Math.PI*2,s=(.4+Math.random())*Math.min(W,H)*.028;parts.push({x:W/2,y:H*.42,vx:Math.cos(a)*s,vy:Math.sin(a)*s-H*.012,r:Math.random()*6,vr:(Math.random()-.5)*.35,w:(6+Math.random()*8)*dpr,h:(4+Math.random()*6)*dpr,c:cols[i%cols.length],t:0})}
+  cancelAnimationFrame(raf);
+  const tick=()=>{cx.clearRect(0,0,W,H);parts=parts.filter(p=>p.y<H+50&&p.t<320);for(const p of parts){p.t++;p.vy+=H*.00055;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.scale(1,Math.cos(p.t*.12));cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()}if(parts.length)raf=requestAnimationFrame(tick);else cx.clearRect(0,0,W,H)};
+  tick();
+}
+
+/* Composer */
+const comp=$('#composer');
+$('#cColors').innerHTML=Object.keys(COLORS).map(k=>`<label><input type="radio" name="color" value="${k}" aria-label="${COLOR_NAMES[k]}"><span class="sw col" style="background:${COLORS[k]}"></span></label>`).join('');
+$('#cStickers').innerHTML=STICKERS.map(k=>`<label><input type="radio" name="sticker" value="${k}" aria-label="${k==='none'?'스티커 없음':k}"><span class="sw">${k==='none'?'없음':`<svg aria-hidden="true"><use href="#s-${k}"/></svg>`}</span></label>`).join('');
+$('#cFonts').innerHTML=Object.entries(FONTS).map(([k,v])=>`<label><input type="radio" name="font" value="${k}"><span class="sw" style="font-family:${k==='pen'?'\'Nanum Pen Script\';font-size:22px':'\'Gowun Dodum\''}">${v}</span></label>`).join('');
+function syncForm(){
+  $('#fFrom').value=draft.from;$('#fText').value=draft.text;$('#fCount').textContent=draft.text.length;
+  for(const g of ['color','sticker','font'])for(const r of document.getElementsByName(g))r.checked=r.value===draft[g];
+  preview();
+}
+function preview(){$('#preview').innerHTML=noteHTML({...draft,id:'pv'},0,true)}
+function saveDraft(){try{localStorage.setItem(DKEY,JSON.stringify(draft))}catch{}}
+$('#cForm').addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='fFrom')draft.from=t.value;
+  else if(t.id==='fText'){draft.text=t.value;$('#fCount').textContent=t.value.length}
+  else if(t.name)draft[t.name]=t.value;
+  $('#cErr').textContent='';preview();saveDraft();
+});
+function openComposer(){
+  if(!db)return;
+  const mine=notes.find(x=>x.id===uid);
+  if(mine)draft={from:mine.from||'',text:mine.text||'',color:mine.color,sticker:mine.sticker,font:mine.font};
+  $('#cTitle').textContent=mine?'내 메시지 고치기':'메시지 쓰기';
+  $('#cSave').textContent=mine?'다시 붙이기':'붙이기';
+  $('#cErr').textContent='';syncForm();comp.showModal();
+  setTimeout(()=>(draft.from?$('#fText'):$('#fFrom')).focus(),30);
+}
+$('#writeBtn').addEventListener('click',openComposer);
+$('#emptyWrite').addEventListener('click',openComposer);
+$('#cCancel').addEventListener('click',()=>comp.close());
+comp.addEventListener('click',e=>{if(e.target===comp)comp.close()});
+$('#cForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const from=draft.from.trim(),text=draft.text.trim();
+  if(!from){$('#cErr').textContent='보내는 사람 이름을 적어주세요.';$('#fFrom').focus();return}
+  if(!text){$('#cErr').textContent='메시지를 적어주세요.';$('#fText').focus();return}
+  const mine=notes.find(x=>x.id===uid),now=Date.now();
+  const body={from:from.slice(0,30),text:text.slice(0,600),color:COLORS[draft.color]?draft.color:'butter',sticker:STICKERS.includes(draft.sticker)?draft.sticker:'none',font:FONTS[draft.font]?draft.font:'pen',createdAt:typeof mine?.createdAt==='number'?mine.createdAt:now,updatedAt:now};
+  const btn=$('#cSave');btn.disabled=true;
+  try{
+    await api.save(body);
+    comp.close();toast(mine?'메시지를 고쳤어요':'롤링페이퍼에 붙였어요!');
+    draft={...draft,text:''};saveDraft();
+    if(!mine)burst();
+    setTimeout(()=>{const el=document.querySelector(`[data-id="${CSS.escape(uid)}"]`);if(el){el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});el.classList.add('flash')}},250);
+  }catch(err){
+    if(err?.code==='invalid_argument')$('#cErr').textContent=err.msg||'이 메시지를 고칠 수 없어요. 처음 쓴 기기와 브라우저에서 시도해 주세요.';
+    else if(err?.code==='quota_exceeded')$('#cErr').textContent='저장 공간이 가득 찼어요. 페이지 주인에게 알려주세요.';
+    else $('#cErr').textContent='저장하지 못했어요. 잠시 후 다시 시도해 주세요.';
+  }finally{btn.disabled=false}
+});
+
+/* Viewer */
+const vw=$('#viewer');
+function showNote(i){
+  if(!notes.length)return;
+  viewIdx=(i+notes.length)%notes.length;const n=notes[viewIdx];
+  $('#vNote').innerHTML=noteHTML(n,0,true);
+  const mine=uid&&n.id===uid;
+  $('#vEdit').hidden=!mine;$('#vDel').hidden=!(mine||isOwner);
+  delArm=false;$('#vDel').textContent='삭제';
+  $('#vPrev').hidden=$('#vNext').hidden=notes.length<2;
+  if(!vw.open)vw.showModal();
+}
+$('#board').addEventListener('click',e=>{const el=e.target.closest('.note');if(el)showNote(notes.findIndex(x=>x.id===el.dataset.id))});
+$('#board').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const el=e.target.closest('.note');if(el){e.preventDefault();showNote(notes.findIndex(x=>x.id===el.dataset.id))}}});
+$('#vPrev').addEventListener('click',()=>showNote(viewIdx-1));
+$('#vNext').addEventListener('click',()=>showNote(viewIdx+1));
+$('#vClose').addEventListener('click',()=>vw.close());
+$('#vEdit').addEventListener('click',()=>{vw.close();openComposer()});
+vw.addEventListener('click',e=>{if(e.target===vw||e.target.classList.contains('viewer'))vw.close()});
+vw.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')showNote(viewIdx-1);if(e.key==='ArrowRight')showNote(viewIdx+1)});
+$('#vDel').addEventListener('click',async()=>{
+  if(!delArm){delArm=true;$('#vDel').textContent='정말 삭제할까요?';return}
+  const n=notes[viewIdx];if(!n)return;
+  try{await api.del(n.id);vw.close();toast('메시지를 지웠어요')}
+  catch{toast('지우지 못했어요. 다시 시도해 주세요.')}
+});
+
+/* Data */
+const API='/api/notes';
+const adminKey=new URLSearchParams(location.search).get('admin')||'';
+isOwner=!!adminKey;
+let myToken='';
+try{uid=localStorage.getItem('rp-js20-id');myToken=localStorage.getItem('rp-js20-token')||''}catch{}
+if(!myToken){const a=new Uint8Array(24);crypto.getRandomValues(a);myToken=Array.from(a,b=>b.toString(16).padStart(2,'0')).join('');try{localStorage.setItem('rp-js20-token',myToken)}catch{}}
+let loading=false,failCount=0;
+async function load(){
+  if(loading)return;loading=true;
+  try{
+    const r=await fetch(API,{cache:'no-store'});
+    if(!r.ok)throw new Error(r.status);
+    const j=await r.json();
+    notes=(j.notes||[]).filter(x=>x&&typeof x.text==='string'&&typeof x.id==='string');
+    db=true;ready=true;failCount=0;setStatus('');render();
+    if(vw.open&&viewIdx>=notes.length)vw.close();
+  }catch{
+    failCount++;ready=true;
+    if(!notes.length||failCount>1)setStatus('메시지를 불러오지 못했어요. 잠시 후 다시 시도할게요.');
+    render();
+  }finally{loading=false}
+}
+const api={
+  async save(body){
+    const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...body,id:uid||undefined,token:myToken})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok)throw Object.assign(new Error(j.error||'fail'),{code:r.status===403?'invalid_argument':r.status===507?'quota_exceeded':'unavailable',msg:j.error});
+    uid=j.note.id;try{localStorage.setItem('rp-js20-id',uid)}catch{}
+    await load();
+  },
+  async del(id){
+    const r=await fetch(API+'?id='+encodeURIComponent(id),{method:'DELETE',headers:{'x-edit-token':myToken,'x-admin-key':adminKey}});
+    if(!r.ok)throw new Error(r.status);
+    if(id===uid){uid=null;try{localStorage.removeItem('rp-js20-id')}catch{}}
+    await load();
+  }
+};
+function boot(){
+  const t=setTimeout(()=>{if(!ready)setStatus('메시지를 불러오는 데 시간이 걸리고 있어요. 연결을 확인해 주세요.')},10000);
+  load().then(()=>clearTimeout(t));
+  setInterval(()=>{if(!document.hidden)load()},8000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+}
+render();
+boot();
+}
+</script>
+</body>
+</html>
